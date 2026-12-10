@@ -1,6 +1,7 @@
 // Cloudflare Worker: serves the site from /public and handles POST /api/subscribe.
 // Settings (Worker > Settings > Variables and Secrets):
-//   SENDER_TOKEN (Secret), SENDER_GROUP_BOOKS, SENDER_GROUP_COURSES, SENDER_GROUP_NEWSLETTER
+//   SENDER_TOKEN (Secret), SENDER_GROUP_MARKETING, SENDER_GROUP_ISLAMIC,
+//   SENDER_GROUP_TRAINING, SENDER_GROUP_NEWSLETTER, optional SENDER_GROUP_NOVELS
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -20,11 +21,15 @@ async function subscribe(request, env) {
   // Not configured yet: let the visitor continue, nothing is stored.
   if (!env.SENDER_TOKEN) return json({ ok: true, stored: false });
 
-  const group = {
-    book: env.SENDER_GROUP_BOOKS,
-    course: env.SENDER_GROUP_COURSES,
-    newsletter: env.SENDER_GROUP_NEWSLETTER
-  }[type];
+  // Which Sender group: by book category, courses, or newsletter
+  const ISLAMIC = ['idh-qamu', 'iftiqar', 'al-midmar'];
+  const NOVELS = ['password'];
+  let group;
+  if (type === 'course') group = env.SENDER_GROUP_TRAINING;
+  else if (type === 'newsletter') group = env.SENDER_GROUP_NEWSLETTER;
+  else if (ISLAMIC.includes(item)) group = env.SENDER_GROUP_ISLAMIC;
+  else if (NOVELS.includes(item)) group = env.SENDER_GROUP_NOVELS || env.SENDER_GROUP_NEWSLETTER;
+  else group = env.SENDER_GROUP_MARKETING;
 
   const body = {
     email,
