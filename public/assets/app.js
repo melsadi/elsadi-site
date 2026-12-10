@@ -73,7 +73,8 @@
       btn.disabled = true; btn.textContent = T.sending; err.textContent = '';
       const data = { name: form.name.value.trim(), email: form.email.value.trim(), type: current.type, item: current.item, lang: document.documentElement.lang };
       try {
-        await subscribe(data);
+        // A book download never gets blocked if the email service is down.
+        try { await subscribe(data); } catch (er) { if (current.type !== 'book') throw er; }
         store.set({ name: data.name, email: data.email });
         form.hidden = true; result.hidden = false;
         const p = document.createElement('p');

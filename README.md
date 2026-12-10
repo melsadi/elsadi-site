@@ -15,3 +15,8 @@ Change the text, books or courses in `tools/build.py`, then run `python3 tools/b
 - Build command: (empty)
 - Build output directory: `public`
 - Environment variables: `SENDER_TOKEN` (secret), `SENDER_GROUP_BOOKS`, `SENDER_GROUP_COURSES`, `SENDER_GROUP_NEWSLETTER`
+
+## Hosting note
+The site runs as a Cloudflare Worker with static assets (`wrangler.jsonc`):
+`src/worker.js` handles `/api/subscribe`, everything else is served from `public/`.
+Set the Sender variables under Worker > Settings > Variables and Secrets.
