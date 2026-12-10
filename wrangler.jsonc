@@ -7,5 +7,13 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
-  }
+  },
+  // Sender group IDs (not secret). SENDER_TOKEN stays a Secret in the Cloudflare dashboard.
+  "vars": {
+    "SENDER_GROUP_MARKETING": "eEBR2Y",
+    "SENDER_GROUP_ISLAMIC": "dJR62J",
+    "SENDER_GROUP_TRAINING": "aKRr2M",
+    "SENDER_GROUP_NEWSLETTER": "dLR92X"
+  },
+  "keep_vars": true
 }

@@ -39,23 +39,30 @@ async function subscribe(request, env) {
   };
   if (name) body.firstname = name;
 
-  try {
-    const r = await fetch('https://api.sender.net/v2/subscribers', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${env.SENDER_TOKEN}`,
-        'Content-Type': 'application/json',
-        Accept: 'application/json'
-      },
-      body: JSON.stringify(body)
-    });
-    // An existing subscriber may come back as an error; the visitor still gets the file.
-    return json({ ok: true, stored: r.ok });
-  } catch {
-    return json({ ok: true, stored: false });
-  }
-}
+  const api = (path, payload) => fetch(`https://api.sender.net/v2/${path}`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.SENDER_TOKEN}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/json'
+    },
+    body: JSON.stringify(payload)
+  });
 
+  let stored = false;
+  try {
+    // 1) Create the subscriber (fails harmlessly if they already exist)
+    const r = await api('subscribers', body);
+    stored = r.ok;
+    // 2) Always add them to the group, so returning visitors join new groups too
+    if (group) {
+      const g = await api(`subscribers/groups/${group}`, { subscribers: [email], trigger_automation: true });
+      stored = stored || g.ok;
+    }
+  } catch {}
+  // The visitor always gets the file, whatever Sender answers.
+  return json({ ok: true, stored });
+}
 
 export default {
   async fetch(request, env) {
