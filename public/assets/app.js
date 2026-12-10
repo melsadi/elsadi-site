@@ -1,0 +1,106 @@
+(() => {
+  const ar = document.documentElement.lang === 'ar';
+  const T = ar ? {
+    sending: 'جارٍ الإرسال…', fail: 'تعذّر الإرسال، حاول مرة أخرى.',
+    doneBook: 'تم! يمكنك تحميل الكتاب الآن، وأرسلنا الرابط إلى بريدك أيضًا.',
+    doneCourse: 'تم تسجيلك! سنرسل لك رسالة فور إطلاق الدورة.',
+    download: 'تحميل الكتاب (PDF)', thanks: 'شكرًا لك، تم الاشتراك في النشرة.'
+  } : {
+    sending: 'Sending…', fail: 'Could not send. Please try again.',
+    doneBook: 'Done! You can download the book now. We also emailed you the link.',
+    doneCourse: 'You are on the list! We will email you as soon as the course launches.',
+    download: 'Download the book (PDF)', thanks: 'Thank you, you are subscribed.'
+  };
+
+  // Years of experience since 1998, always current
+  const years = new Date().getFullYear() - 1998;
+  document.querySelectorAll('[data-years]').forEach(el => { el.textContent = years; });
+  document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+  // Book tabs
+  const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
+  const showTab = (id) => {
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+    document.querySelectorAll('.book').forEach(b => { b.hidden = b.dataset.cat !== id; });
+  };
+  tabs.forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
+  if (tabs.length) showTab(tabs[0].dataset.tab);
+
+  // Saved visitor (so they don't type their email every time)
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem('elsadi_visitor') || 'null'); } catch { return null; } },
+    set(v) { try { localStorage.setItem('elsadi_visitor', JSON.stringify(v)); } catch {} }
+  };
+
+  async function subscribe(data) {
+    const r = await fetch('/api/subscribe', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+    });
+    if (!r.ok) throw new Error('failed');
+    return r.json();
+  }
+
+  // Email gate
+  const gate = document.getElementById('gate');
+  if (gate) {
+    const form = gate.querySelector('form');
+    const title = gate.querySelector('#gate-title');
+    const result = gate.querySelector('.result');
+    const err = gate.querySelector('.err');
+    let current = null, lastFocus = null;
+
+    const open = (btn) => {
+      current = { type: btn.dataset.type, item: btn.dataset.item, file: btn.dataset.file || '' };
+      lastFocus = btn;
+      title.textContent = btn.dataset.title;
+      result.hidden = true; result.innerHTML = ''; form.hidden = false; err.textContent = '';
+      const v = store.get();
+      if (v) { form.name.value = v.name || ''; form.email.value = v.email || ''; }
+      gate.hidden = false;
+      form.name.focus();
+    };
+    const close = () => { gate.hidden = true; if (lastFocus) lastFocus.focus(); };
+
+    document.querySelectorAll('[data-gate]').forEach(b => b.addEventListener('click', () => open(b)));
+    gate.querySelector('.close').addEventListener('click', close);
+    gate.addEventListener('click', e => { if (e.target === gate) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !gate.hidden) close(); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('[type=submit]');
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = T.sending; err.textContent = '';
+      const data = { name: form.name.value.trim(), email: form.email.value.trim(), type: current.type, item: current.item, lang: document.documentElement.lang };
+      try {
+        await subscribe(data);
+        store.set({ name: data.name, email: data.email });
+        form.hidden = true; result.hidden = false;
+        const p = document.createElement('p');
+        p.textContent = current.type === 'book' ? T.doneBook : T.doneCourse;
+        result.appendChild(p);
+        if (current.type === 'book' && current.file) {
+          const a = document.createElement('a');
+          a.className = 'btn btn-primary'; a.href = current.file; a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = T.download;
+          result.appendChild(a);
+        }
+      } catch {
+        err.textContent = T.fail;
+      } finally {
+        btn.disabled = false; btn.textContent = label;
+      }
+    });
+  }
+
+  // Newsletter
+  const nl = document.getElementById('nl-form');
+  if (nl) nl.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('nl-msg');
+    try {
+      await subscribe({ email: nl.email.value.trim(), type: 'newsletter', item: 'newsletter', lang: document.documentElement.lang });
+      msg.textContent = T.thanks; nl.reset();
+    } catch { msg.textContent = T.fail; }
+  });
+})();

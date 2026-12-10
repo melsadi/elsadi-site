@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elsadi.net/sitemap.xml
