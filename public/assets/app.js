@@ -1,4 +1,6 @@
 (() => {
+  document.documentElement.classList.add('js');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ar = document.documentElement.lang === 'ar';
   const T = ar ? {
     sending: 'جارٍ الإرسال…', fail: 'تعذّر الإرسال، حاول مرة أخرى.',
@@ -14,7 +16,37 @@
 
   // Years of experience since 1998, always current
   const years = new Date().getFullYear() - 1998;
-  document.querySelectorAll('[data-years]').forEach(el => { el.textContent = years; });
+  document.querySelectorAll('[data-years]').forEach(el => { el.textContent = years; el.dataset.count = years; });
+
+  // Count-up numbers when the stats come into view
+  const countUp = (el) => {
+    const end = +el.dataset.count;
+    if (reduce || !end) { el.textContent = end; return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  // Reveal on scroll
+  const revealSel = '.sec-h, .lead, .two>div, .skills>div, .job, .chips, .tip, .book, .track, .nl, .ct, .stat';
+  document.querySelectorAll(revealSel).forEach(el => el.classList.add('rv'));
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      const sibs = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
+      el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 90 + 'ms';
+      el.classList.add('in');
+      setTimeout(() => { el.style.transitionDelay = ''; }, 1500);
+      el.querySelectorAll('[data-count]').forEach(countUp);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.12 }) : null;
+  document.querySelectorAll('.rv, .sign').forEach(el => io ? io.observe(el) : el.classList.add('in'));
   document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
   // Book tabs

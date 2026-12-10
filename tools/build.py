@@ -85,7 +85,7 @@ TX = {
     tag="خبير تنفيذي · مدرب معتمد · مؤلف",
     hero='<span data-years>28</span> عامًا من العمل في الإدارة التنفيذية العليا والتخطيط الاستراتيجي والتسويق والاتصال المؤسسي. أشارك خبرتي العملية في كتب ودورات مجانية تساعدك على التطبيق الفوري في بيئة عملك.',
     cta1="حمّل كتبي مجانًا", cta2="تصفّح الدورات",
-    stats=[('<span data-years>28</span>', "عامًا من الخبرة"), ("+15", "عامًا في التدريب"), ("8", "كتب مجانية"), ("MBA", "تخطيط استراتيجي")],
+    stats=[('<span data-years>28</span>', "عامًا من الخبرة"), ('+<span data-count="15">15</span>', "عامًا في التدريب"), ('<span data-count="8">8</span>', "كتب مجانية"), ("MBA", "تخطيط استراتيجي")],
     photo_alt="صورة محمد الصادي", badge=("رئيس العمليات التنفيذي", "دلالة للوساطة والاستثمار القابضة"),
     about_h="من أنا",
     about=["مدرب معتمد واستشاري استراتيجي، أجمع بين الإدارة التنفيذية العليا والتخطيط الاستراتيجي والعمل الريادي. أعمل رئيسًا للعمليات التنفيذي في شركة دلالة للوساطة والاستثمار القابضة منذ 2021، وأشرف على المالية والموارد البشرية والشؤون الإدارية والتسويق.",
@@ -98,6 +98,11 @@ TX = {
           ("2005 - 2021", "أمين سر مجلس الإدارة", "دلالة للوساطة والاستثمار القابضة - الدوحة", "تنظيم اجتماعات المجلس واللجان والجمعية العامة، ومتابعة تنفيذ القرارات وسياسات الحوكمة."),
           ("1998 - 2005", "صحفي ثم محرر أول", "وكالة أنباء الشرق الأوسط - القاهرة", "الترجمة والتحرير في الديسك الخارجي والمجلة الاقتصادية وإدارة الإنترنت والإعلام الجديد.")],
     chips=["ماجستير إدارة الأعمال MBA - الجامعة الأمريكية بالقاهرة 2011", "بكالوريوس الإعلام - جامعة الزقازيق 1998", "دبلوم العلاقات العامة - معهد الجزيرة للإعلام"],
+    tips_h="من دفتر خبرتي", tips_lead="ثلاث قواعد تعلّمتها في الإدارة والتسويق، وأعود إليها كل يوم.",
+    tips=[("الهدف الذي لا يُقاس لا يُدار", "حوّل كل هدف استراتيجي إلى رقم واضح، ومسؤول واحد عنه، وموعد محدد. الخطط التي تبقى عبارات جميلة في العروض التقديمية لا تتحرك، أما التي تُتابع شهريًا بمؤشر واحد فتنجز وحدها نصف الطريق."),
+          ("ابدأ من مشكلة العميل لا من منتجك", "العميل لا يبحث عن مزاياك، بل عن حل لمشكلته. اسأل قبل أي حملة: ما الذي يؤرقه؟ وبأي كلمات يبحث عنه؟ حين تكتب بلغة عميلك، يصبح تسويقك إجابة ينتظرها، لا إعلانًا يتجاوزه."),
+          ("الثقة أغلى ما تملكه المؤسسة", "في الأزمات، الصراحة السريعة تحمي السمعة أكثر من الصمت الطويل. قل ما تعرفه، وما تفعله، ومتى تعود بالجديد. السمعة تُبنى في سنوات وقد تهتز في ساعة، فاجعل الشفافية عادة قبل أن تصبح ضرورة.")],
+    sig_alt="توقيع محمد الصادي",
     books_h="مكتبتي", books_lead="كل الكتب مجانية: أدخل اسمك وبريدك وحمّل الكتاب فورًا.", get_book="تحميل مجاني (PDF)", book_by="محمد الصادي",
     courses_h="الدورات التدريبية", courses_lead="13 دورة في أربعة مسارات، لكل دورة ملف PDF وفيديو مسجّل. الدورات قيد الإعداد: سجّل الآن لتصلك أول دورة مجانًا فور إطلاقها.",
     soon="قريبًا", fmt="PDF + فيديو", notify="أبلغني عند الإطلاق",
@@ -117,7 +122,7 @@ TX = {
     tag="Executive · Certified trainer · Author",
     hero='<span data-years>28</span> years in senior executive management, strategic planning, marketing and corporate communication. I share what I have learned in free books and courses you can apply at work right away.',
     cta1="Download my books free", cta2="Browse courses",
-    stats=[('<span data-years>28</span>', "years of experience"), ("15+", "years of training"), ("8", "free books"), ("MBA", "strategic planning")],
+    stats=[('<span data-years>28</span>', "years of experience"), ('<span data-count="15">15</span>+', "years of training"), ('<span data-count="8">8</span>', "free books"), ("MBA", "strategic planning")],
     photo_alt="Photo of Mohamed Elsadi", badge=("Chief Operating Officer", "Dlala Brokerage & Investment Holding"),
     about_h="About me",
     about=["I am a certified trainer and strategy consultant who combines senior executive management, strategic planning and entrepreneurship. Since 2021 I have been Chief Operating Officer of Dlala Brokerage & Investment Holding, overseeing finance, human resources, administration and marketing.",
@@ -130,6 +135,11 @@ TX = {
           ("2005 - 2021", "Board of Directors Secretary", "Dlala Brokerage & Investment Holding - Doha", "Organized board, committee and general assembly meetings, and followed up on resolutions and governance policies."),
           ("1998 - 2005", "Journalist, then Senior Editor", "Middle East News Agency - Cairo", "Translation and editing on the foreign desk, the economic magazine and the internet and new media department.")],
     chips=["MBA, Strategic Planning - American University in Cairo, 2011", "BA, Mass Communication - Zagazig University, 1998", "Public Relations Diploma - Al Jazeera Media Institute"],
+    tips_h="From my notebook", tips_lead="Three rules I learned in management and marketing, and come back to every day.",
+    tips=[("If you can't measure it, you can't manage it", "Turn every strategic goal into a clear number, one owner and a deadline. Plans that stay as nice phrases in a slide deck never move. Plans tracked monthly against one indicator get halfway there on their own."),
+          ("Start from the customer's problem, not your product", "Customers aren't looking for your features; they want their problem solved. Before any campaign, ask what keeps them up at night and what words they search with. Write in their language and your marketing becomes an answer they were waiting for, not an ad they skip."),
+          ("Trust is your organization's most valuable asset", "In a crisis, fast honesty protects a reputation better than long silence. Say what you know, what you are doing, and when you will update. Reputations take years to build and can shake in an hour, so make transparency a habit before it becomes a necessity.")],
+    sig_alt="Mohamed Elsadi's signature",
     books_h="My library", books_lead="All books are free: enter your name and email and download instantly. Books are in Arabic.", get_book="Free download (PDF)", book_by="Mohamed Elsadi",
     courses_h="Training courses", courses_lead="13 courses in four tracks, each with a PDF and recorded video. Courses are in production: join the list and get the first one free at launch.",
     soon="Coming soon", fmt="PDF + video", notify="Notify me at launch",
@@ -214,6 +224,7 @@ def home(lang):
     about = "".join(f"<p>{e(p)}</p>" for p in t["about"])
     skills = "".join(f"<div>{e(s)}</div>" for s in t["skills"])
     jobs = "".join(f'<div class="job"><span class="yr">{e(y)}</span><h3>{e(r)}</h3><p class="org">{e(o)}</p><p>{e(d)}</p></div>' for y, r, o, d in t["jobs"])
+    tips = "".join(f'<div class="tip"><span class="tip-n">{i}</span><h3>{e(h)}</h3><p>{e(b)}</p></div>' for i, (h, b) in enumerate(t["tips"], 1))
     chips = "".join(f"<span>{e(c)}</span>" for c in t["chips"])
     tabs = "".join(f'<button type="button" role="tab" data-tab="{k}" aria-selected="false">{e(l)}</button>' for k, l in BOOK_TABS[lang])
     books = "\n".join(book_card(b, t, lang) for b in BOOKS)
@@ -247,6 +258,12 @@ def home(lang):
 <section class="band" id="about"><div class="wrap two">
 <div><h2>{e(t['about_h'])}</h2>{about}</div>
 <div class="skills">{skills}</div>
+</div></section>
+
+<section class="band soft" id="tips"><div class="wrap">
+<h2 class="sec-h">{e(t['tips_h'])}</h2><p class="lead">{e(t['tips_lead'])}</p>
+<div class="tips">{tips}</div>
+<div class="sign"><img src="/assets/img/signature.webp" alt="{e(t['sig_alt'])}" width="520" height="358" loading="lazy"><span>{e(t['name'])}</span></div>
 </div></section>
 
 <section class="band dark" id="experience"><div class="wrap">
