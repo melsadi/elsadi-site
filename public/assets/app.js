@@ -32,7 +32,7 @@
   };
 
   // Reveal on scroll
-  const revealSel = '.sec-h, .lead, .two>div, .skills>div, .job, .chips, .tip, .book, .track, .nl, .ct, .stat';
+  const revealSel = '.sec-h, .lead, .art-count, .art, .two>div, .skills>div, .job, .chips, .tip, .book, .track, .nl, .ct, .stat';
   document.querySelectorAll(revealSel).forEach(el => el.classList.add('rv'));
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     entries.forEach(en => {
@@ -57,6 +57,16 @@
   };
   tabs.forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
   if (tabs.length) showTab(tabs[0].dataset.tab);
+
+  // Article topic filter
+  const fbtns = [...document.querySelectorAll('.art-filters button')];
+  fbtns.forEach(b => b.addEventListener('click', () => {
+    fbtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.art').forEach(a => {
+      a.hidden = b.dataset.topic !== 'all' && a.dataset.topic !== b.dataset.topic;
+      if (!a.hidden) a.classList.add('in');
+    });
+  }));
 
   // Saved visitor (so they don't type their email every time)
   const store = {

@@ -50,6 +50,28 @@ BOOK_TABS = {
     "en": [("mgmt", "Management & Marketing"), ("faith", "Faith & Culture"), ("novels", "Detective Novels")],
 }
 
+
+# ---------- ARTICLES (Al Arab newspaper) ----------
+# Newest first. To add one: put it at the top and remove the last.
+ALARAB_WRITER = "https://alarab.qa/opinion/writer/678-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D9%8A"
+ALARAB_COUNT = 51
+ARTICLES = [
+    dict(topic="econ", date=("5 مايو 2026", "May 5, 2026"), url="https://alarab.qa/opinion/05/05/2026/نفط-130-دولارا-عبء-عالمي-جديد",
+         ar="نفط 130 دولارًا.. عبء عالمي جديد", en="$130 Oil: A New Global Burden"),
+    dict(topic="tech", date=("28 أبريل 2026", "April 28, 2026"), url="https://alarab.qa/opinion/28/04/2026/التكنولوجيا-تعيد-تعريف-السيادة",
+         ar="التكنولوجيا تعيد تعريف السيادة", en="Technology Is Redefining Sovereignty"),
+    dict(topic="econ", date=("14 أبريل 2026", "April 14, 2026"), url="https://alarab.qa/opinion/14/04/2026/الذهب-أحلام-الصعود-وصدمة-الواقع",
+         ar="الذهب.. أحلام الصعود.. وصدمة الواقع", en="Gold: Dreams of a Rally, and a Reality Check"),
+    dict(topic="econ", date=("27 ديسمبر 2025", "December 27, 2025"), url="https://alarab.qa/opinion/27/12/2025/صعود-الذهب-مرآة-لقلق-عالمي",
+         ar="صعود الذهب.. مرآة لقلق عالمي", en="Gold's Rise Mirrors Global Anxiety"),
+    dict(topic="econ", date=("16 ديسمبر 2025", "December 16, 2025"), url="https://alarab.qa/opinion/16/12/2025/هل-أصبح-التباطؤ-الاقتصادي-هو-الوضع-الطبيعي-الجديد",
+         ar="هل أصبح التباطؤ الاقتصادي هو «الوضع الطبيعي» الجديد؟", en="Is Economic Slowdown the New Normal?"),
+    dict(topic="tech", date=("4 أغسطس 2025", "August 4, 2025"), url="https://alarab.qa/opinion/04/08/2025/الذكاء-الاصطناعي-والتحديات-في-العالم-الرقمي",
+         ar="الذكاء الاصطناعي والتحديات في العالم الرقمي", en="Artificial Intelligence and the Challenges of the Digital World"),
+]
+TOPICS = {"ar": {"all": "الكل", "econ": "اقتصاد وأسواق", "tech": "تقنية وذكاء اصطناعي"},
+          "en": {"all": "All", "econ": "Economy & Markets", "tech": "Technology & AI"}}
+
 # ---------- COURSES ----------
 TRACKS = [
     (("التسويق الإلكتروني", "Digital Marketing"), [
@@ -81,8 +103,8 @@ TX = {
     dir="rtl", title="محمد الصادي | خبير تنفيذي ومدرب ومؤلف",
     desc="محمد الصادي: خبير تنفيذي ومدرب معتمد ومؤلف في الإدارة والتسويق والاتصال المؤسسي. حمّل كتبه مجانًا وسجّل في دوراته التدريبية.",
     name="محمد الصادي", alt_name="Mohamed Elsadi", other_lang="EN", other_href="/en/", consult="اطلب استشارة",
-    menu=[("#about", "من أنا"), ("#experience", "الخبرات"), ("#books", "الكتب"), ("#courses", "الدورات"), ("#contact", "تواصل")],
-    tag="خبير تنفيذي · مدرب معتمد · مؤلف",
+    menu=[("#about", "من أنا"), ("#articles", "مقالات"), ("#experience", "الخبرات"), ("#books", "الكتب"), ("#courses", "الدورات"), ("#contact", "تواصل")],
+    tag="خبير تنفيذي · مدرب معتمد · مؤلف", tag2="كاتب رأي في جريدة العرب القطرية",
     hero='<span data-years>28</span> عامًا من العمل في الإدارة التنفيذية العليا والتخطيط الاستراتيجي والتسويق والاتصال المؤسسي. أشارك خبرتي العملية في كتب ودورات مجانية تساعدك على التطبيق الفوري في بيئة عملك.',
     cta1="حمّل كتبي مجانًا", cta2="تصفّح الدورات",
     stats=[('<span data-years>28</span>', "عامًا من الخبرة"), ('+<span data-count="15">15</span>', "عامًا في التدريب"), ('<span data-count="8">8</span>', "كتب مجانية"), ("MBA", "تخطيط استراتيجي")],
@@ -103,6 +125,8 @@ TX = {
           ("ابدأ من مشكلة العميل لا من منتجك", "العميل لا يبحث عن مزاياك، بل عن حل لمشكلته. اسأل قبل أي حملة: ما الذي يؤرقه؟ وبأي كلمات يبحث عنه؟ حين تكتب بلغة عميلك، يصبح تسويقك إجابة ينتظرها، لا إعلانًا يتجاوزه."),
           ("الثقة أغلى ما تملكه المؤسسة", "في الأزمات، الصراحة السريعة تحمي السمعة أكثر من الصمت الطويل. قل ما تعرفه، وما تفعله، ومتى تعود بالجديد. السمعة تُبنى في سنوات وقد تهتز في ساعة، فاجعل الشفافية عادة قبل أن تصبح ضرورة.")],
     sig_alt="توقيع محمد الصادي",
+    art_h="مقالاتي في جريدة العرب", art_lead="تحليلات في الاقتصاد والأسواق والتقنية، تُنشر بانتظام في صفحة الرأي بجريدة العرب القطرية.",
+    art_count="مقالًا منشورًا", art_src="جريدة العرب", art_all="كل مقالاتي على جريدة العرب", art_note="",
     books_h="مكتبتي", books_lead="كل الكتب مجانية: أدخل اسمك وبريدك وحمّل الكتاب فورًا.", get_book="تحميل مجاني (PDF)", book_by="محمد الصادي",
     courses_h="الدورات التدريبية", courses_lead="13 دورة في أربعة مسارات، لكل دورة ملف PDF وفيديو مسجّل. الدورات قيد الإعداد: سجّل الآن لتصلك أول دورة مجانًا فور إطلاقها.",
     soon="قريبًا", fmt="PDF + فيديو", notify="أبلغني عند الإطلاق",
@@ -118,8 +142,8 @@ TX = {
     dir="ltr", title="Mohamed Elsadi | Executive, Trainer and Author",
     desc="Mohamed Elsadi: executive, certified trainer and author in management, marketing and corporate communication. Download his books for free and join his courses.",
     name="Mohamed Elsadi", alt_name="محمد الصادي", other_lang="عربي", other_href="/", consult="Book a consultation",
-    menu=[("#about", "About"), ("#experience", "Experience"), ("#books", "Books"), ("#courses", "Courses"), ("#contact", "Contact")],
-    tag="Executive · Certified trainer · Author",
+    menu=[("#about", "About"), ("#articles", "Articles"), ("#experience", "Experience"), ("#books", "Books"), ("#courses", "Courses"), ("#contact", "Contact")],
+    tag="Executive · Certified trainer · Author", tag2="Opinion columnist, Al Arab (Qatar)",
     hero='<span data-years>28</span> years in senior executive management, strategic planning, marketing and corporate communication. I share what I have learned in free books and courses you can apply at work right away.',
     cta1="Download my books free", cta2="Browse courses",
     stats=[('<span data-years>28</span>', "years of experience"), ('<span data-count="15">15</span>+', "years of training"), ('<span data-count="8">8</span>', "free books"), ("MBA", "strategic planning")],
@@ -140,6 +164,8 @@ TX = {
           ("Start from the customer's problem, not your product", "Customers aren't looking for your features; they want their problem solved. Before any campaign, ask what keeps them up at night and what words they search with. Write in their language and your marketing becomes an answer they were waiting for, not an ad they skip."),
           ("Trust is your organization's most valuable asset", "In a crisis, fast honesty protects a reputation better than long silence. Say what you know, what you are doing, and when you will update. Reputations take years to build and can shake in an hour, so make transparency a habit before it becomes a necessity.")],
     sig_alt="Mohamed Elsadi's signature",
+    art_h="My columns in Al Arab", art_lead="Analysis of the economy, markets and technology, published regularly on the opinion page of Qatar's Al Arab newspaper.",
+    art_count="published articles", art_src="Al Arab", art_all="All my articles on Al Arab", art_note="Articles are in Arabic.",
     books_h="My library", books_lead="All books are free: enter your name and email and download instantly. Books are in Arabic.", get_book="Free download (PDF)", book_by="Mohamed Elsadi",
     courses_h="Training courses", courses_lead="13 courses in four tracks, each with a PDF and recorded video. Courses are in production: join the list and get the first one free at launch.",
     soon="Coming soon", fmt="PDF + video", notify="Notify me at launch",
@@ -225,6 +251,15 @@ def home(lang):
     skills = "".join(f"<div>{e(s)}</div>" for s in t["skills"])
     jobs = "".join(f'<div class="job"><span class="yr">{e(y)}</span><h3>{e(r)}</h3><p class="org">{e(o)}</p><p>{e(d)}</p></div>' for y, r, o, d in t["jobs"])
     tips = "".join(f'<div class="tip"><span class="tip-n">{i}</span><h3>{e(h)}</h3><p>{e(b)}</p></div>' for i, (h, b) in enumerate(t["tips"], 1))
+    tp = TOPICS[lang]
+    art_filters = "".join(f'<button type="button" data-topic="{k}" aria-pressed="{str(k == "all").lower()}">{e(v)}</button>' for k, v in tp.items())
+    def art_card(a):
+        d = a["date"][0 if lang == "ar" else 1]
+        orig = "" if lang == "ar" else f'<span class="art-orig" lang="ar" dir="rtl">{e(a["ar"])}</span>'
+        return (f'<a class="art" data-topic="{a["topic"]}" href="{e(a["url"])}" target="_blank" rel="noopener">'
+                f'<span class="art-tag">{e(tp[a["topic"]])}</span><h3>{e(a[lang])}</h3>{orig}'
+                f'<span class="art-meta"><time>{e(d)}</time><span>{e(t["art_src"])} ↗</span></span></a>')
+    arts = "".join(art_card(a) for a in ARTICLES)
     chips = "".join(f"<span>{e(c)}</span>" for c in t["chips"])
     tabs = "".join(f'<button type="button" role="tab" data-tab="{k}" aria-selected="false">{e(l)}</button>' for k, l in BOOK_TABS[lang])
     books = "\n".join(book_card(b, t, lang) for b in BOOKS)
@@ -245,7 +280,7 @@ def home(lang):
 <main>
 <section class="band soft hero" id="top"><div class="wrap">
 <div class="hero-text">
-<span class="tag">{e(t['tag'])}</span>
+<div class="tags"><span class="tag">{e(t['tag'])}</span><a class="tag tag-press" href="#articles">{e(t['tag2'])}</a></div>
 <h1>{e(t['name'])}</h1>
 <p>{t['hero']}</p>
 <div class="cta"><a class="btn btn-primary" href="#books">{e(t['cta1'])}</a><a class="btn btn-ghost" href="#courses">{e(t['cta2'])}</a></div>
@@ -264,6 +299,14 @@ def home(lang):
 <h2 class="sec-h">{e(t['tips_h'])}</h2><p class="lead">{e(t['tips_lead'])}</p>
 <div class="tips">{tips}</div>
 <div class="sign"><img src="/assets/img/signature.webp" alt="{e(t['sig_alt'])}" width="520" height="358" loading="lazy"><span>{e(t['name'])}</span></div>
+</div></section>
+
+<section class="band" id="articles"><div class="wrap">
+<div class="art-head"><div><h2 class="sec-h">{e(t['art_h'])}</h2><p class="lead">{e(t['art_lead'])}{(' ' + e(t['art_note'])) if t['art_note'] else ''}</p></div>
+<div class="art-count"><b data-count="{ALARAB_COUNT}">{ALARAB_COUNT}</b><span>{e(t['art_count'])}</span></div></div>
+<div class="art-filters" role="group" aria-label="{e(t['art_h'])}">{art_filters}</div>
+<div class="arts">{arts}</div>
+<div class="art-more"><a class="btn btn-ghost" href="{ALARAB_WRITER}" target="_blank" rel="noopener">{e(t['art_all'])} {'←' if lang == 'ar' else '→'}</a></div>
 </div></section>
 
 <section class="band dark" id="experience"><div class="wrap">
