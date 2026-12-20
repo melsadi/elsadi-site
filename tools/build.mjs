@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from './vendor/marked.js';
 import yaml from './vendor/js-yaml.js';
+import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'dist');
@@ -13,6 +14,9 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f), 'u
 const S = read('site.json'), H = read('home.json'), BOOKS = read('books.json').items,
   COURSES = read('courses.json').tracks, AR = read('alarab.json');
 const YEAR = new Date().getFullYear();
+// Version stamps so browsers fetch the new CSS/JS after every change (assets are cached for 7 days)
+const ver = (f) => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'public', f))).digest('hex').slice(0, 8);
+const V_CSS = ver('assets/style.css'), V_JS = ver('assets/app.js');
 const YEARS = YEAR - (S.career_start_year || 1998);
 
 const e = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -142,7 +146,7 @@ ${alt ? `<link rel="alternate" hreflang="${lang}" href="${SITE_URL}${p}"><link r
 <link rel="alternate" type="application/rss+xml" title="${e(t(S, 'name', lang))}" href="${base(lang)}blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=${V_CSS}">
 ${extra}
 </head>
 <body>
@@ -186,7 +190,7 @@ function foot(lang) {
 </div></footer>
 <a class="wa" href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener" aria-label="${e(l.wa)}">${WA_SVG}</a>
 ${gate(lang)}
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=${V_JS}" defer></script>
 </body>
 </html>
 `;
@@ -324,7 +328,13 @@ function postPage(post) {
   const tocHtml = toc.length ? `<nav class="toc" aria-label="${e(l.toc)}"><strong>${e(l.toc)}</strong><ol>${toc.map((x) => `<li><a href="#${x.id}">${e(x.text)}</a></li>`).join('')}</ol></nav>` : '';
   const dl = post.download_url ? `<div class="dl"><strong>${e(post.download_title || l.dl_h)}</strong><p>${e(l.dl_h)}</p><button type="button" class="btn btn-light" data-gate data-type="book" data-item="blog-${e(post.slug)}" data-file="${e(drive(post.download_url))}" data-title="${e(post.download_title || l.dl_h)}">${e(l.dl_btn)}</button></div>` : '';
   const related = POSTS[lang].filter((x) => x.slug !== post.slug).sort((a, b) => (b.category === post.category) - (a.category === post.category)).slice(0, 3);
-  const share = (n, h) => `<a href="${h}" target="_blank" rel="noopener">${n}</a>`;
+  const ICONS = {
+    li: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4V9.5Z"/></svg>',
+    wa: WA_SVG.replace('width="28" height="28" ', ''),
+    x: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
+  };
+  const share = (n, h, i) => `<a href="${h}" target="_blank" rel="noopener">${ICONS[i]}<span>${n}</span></a>`;
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: post.description, datePublished: post.date, inLanguage: lang, author: { '@type': 'Person', name: t(S, 'name', lang), url: SITE_URL + base(lang) }, image: SITE_URL + (post.cover || '/assets/img/og.jpg'), mainEntityOfPage: url, wordCount: post.words });
   return head({ lang, title: `${post.title} | ${t(S, 'name', lang)}`, desc: post.description || '', path: postUrl(post), alt: twin ? postUrl(twin) : `${base(lang === 'ar' ? 'en' : 'ar')}blog/`, image: post.cover, type: 'article' }) + `<script type="application/ld+json">${ld}</script>
 <main>
@@ -340,7 +350,7 @@ ${post.description ? `<p class="lead">${e(post.description)}</p>` : ''}
 ${post.cover ? `<img class="post-img" src="${e(post.cover)}" alt="">` : ''}
 ${summary}
 ${html}
-<div class="share"><strong>${e(l.share)}</strong>${share(lang === 'ar' ? 'لينكدإن' : 'LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`)}${share(lang === 'ar' ? 'واتساب' : 'WhatsApp', `https://wa.me/?text=${encodeURIComponent(post.title + ' ' + url)}`)}${share('X', `https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(post.title)}`)}<button type="button" class="copy-link" data-done="${e(l.copied)}">${e(l.copy)}</button></div>
+<div class="share"><strong>${e(l.share)}</strong>${share(lang === 'ar' ? 'لينكدإن' : 'LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, 'li')}${share(lang === 'ar' ? 'واتساب' : 'WhatsApp', `https://wa.me/?text=${encodeURIComponent(post.title + ' ' + url)}`, 'wa')}${share('X', `https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(post.title)}`, 'x')}<button type="button" class="copy-link" data-done="${e(l.copied)}">${ICONS.link}<span>${e(l.copy)}</span></button></div>
 <div class="author"><img src="/assets/img/mohamed-elsadi.webp" alt="" width="88" height="88"><div><strong>${e(t(S, 'name', lang))}</strong><p>${e(l.author_bio.replace('{years}', YEARS))}</p></div></div>
 </article>
 </div></section>

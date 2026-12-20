@@ -164,6 +164,6 @@
 
   // Copy link
   document.querySelectorAll('.copy-link').forEach(b => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(location.href); const t = b.textContent; b.textContent = b.dataset.done; setTimeout(() => { b.textContent = t; }, 1600); } catch {}
+    try { await navigator.clipboard.writeText(location.href); const sp = b.querySelector('span') || b; const t = sp.textContent; sp.textContent = b.dataset.done; setTimeout(() => { sp.textContent = t; }, 1600); } catch {}
   }));
 })();

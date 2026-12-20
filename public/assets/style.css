@@ -259,3 +259,10 @@ html[lang=en].js .sign img{clip-path:inset(0 100% 0 0)}
 .author img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:top}
 .author div{flex:1 1 280px}.author strong{font:700 19px Alexandria,sans-serif;color:var(--deep)}.author p{margin:4px 0 0;font-size:16px;color:var(--muted)}
 @media (max-width:800px){.post-side{max-width:none;position:static}}
+/* link clarity */
+.toc a{text-decoration:underline;text-decoration-color:#C9CCF5;text-underline-offset:4px}
+.toc a:hover{text-decoration-color:currentColor}
+.toc li::marker{color:var(--accent);font-weight:600}
+.share a,.share button{display:inline-flex;align-items:center;gap:8px;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.share a:hover,.share button:hover{background:var(--deep);border-color:var(--deep);color:#fff}
+.share svg{width:18px;height:18px;flex:none}
