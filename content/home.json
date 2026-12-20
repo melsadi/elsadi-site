@@ -1,0 +1,150 @@
+{
+  "tag_ar": "خبير تنفيذي · مدرب معتمد · مؤلف",
+  "tag_en": "Executive · Certified trainer · Author",
+  "tag2_ar": "كاتب رأي في جريدة العرب القطرية",
+  "tag2_en": "Opinion columnist, Al Arab (Qatar)",
+  "hero_ar": "عامًا من العمل في الإدارة التنفيذية العليا والتخطيط الاستراتيجي والتسويق والاتصال المؤسسي. أشارك خبرتي العملية في كتب ودورات مجانية تساعدك على التطبيق الفوري في بيئة عملك.",
+  "hero_en": "years in senior executive management, strategic planning, marketing and corporate communication. I share what I have learned in free books and courses you can apply at work right away.",
+  "stats": [
+    {
+      "value": "{years}",
+      "label_ar": "عامًا من الخبرة",
+      "label_en": "years of experience"
+    },
+    {
+      "value": "+15",
+      "label_ar": "عامًا في التدريب",
+      "label_en": "years of training"
+    },
+    {
+      "value": "{books}",
+      "label_ar": "كتب مجانية",
+      "label_en": "free books"
+    },
+    {
+      "value": "MBA",
+      "label_ar": "تخطيط استراتيجي",
+      "label_en": "strategic planning"
+    }
+  ],
+  "badge_title_ar": "رئيس العمليات التنفيذي",
+  "badge_title_en": "Chief Operating Officer",
+  "badge_org_ar": "دلالة للوساطة والاستثمار القابضة",
+  "badge_org_en": "Dlala Brokerage & Investment Holding",
+  "about_ar": "مدرب معتمد واستشاري استراتيجي، أجمع بين الإدارة التنفيذية العليا والتخطيط الاستراتيجي والعمل الريادي. أعمل رئيسًا للعمليات التنفيذي في شركة دلالة للوساطة والاستثمار القابضة منذ 2021، وأشرف على المالية والموارد البشرية والشؤون الإدارية والتسويق.\n\nبدأت مسيرتي صحفيًا ومحررًا أول في وكالة أنباء الشرق الأوسط، ثم قدت التسويق والاتصال المؤسسي وأمانة سر مجلس الإدارة لأكثر من 16 عامًا. أسست منصتي Marketing Bay وBosla.net، وأكتب في الإدارة والتسويق والثقافة والرواية البوليسية.\n\nأدرّب بمنهجية تطبيقية قائمة على الكوتشينج (Coaching-Based Approach) تنقل المعرفة إلى نتائج ملموسة داخل المؤسسة.",
+  "about_en": "I am a certified trainer and strategy consultant who combines senior executive management, strategic planning and entrepreneurship. Since 2021 I have been Chief Operating Officer of Dlala Brokerage & Investment Holding, overseeing finance, human resources, administration and marketing.\n\nI started as a journalist and senior editor at the Middle East News Agency, then led marketing, corporate communication and the board secretariat for more than 16 years. I founded Marketing Bay and Bosla.net, and I write on management, marketing and culture, as well as detective fiction.\n\nMy training follows a coaching-based approach that turns knowledge into measurable results inside the organization.",
+  "skills": [
+    {
+      "ar": "التخطيط الاستراتيجي",
+      "en": "Strategic planning"
+    },
+    {
+      "ar": "التسويق الرقمي والسيو",
+      "en": "Digital marketing & SEO"
+    },
+    {
+      "ar": "الاتصال المؤسسي والإعلام",
+      "en": "Corporate communication & media"
+    },
+    {
+      "ar": "علاقات المستثمرين",
+      "en": "Investor relations"
+    },
+    {
+      "ar": "الحوكمة والاستدامة ESG",
+      "en": "Governance & ESG"
+    },
+    {
+      "ar": "إدارة الأزمات",
+      "en": "Crisis management"
+    },
+    {
+      "ar": "التحول الرقمي",
+      "en": "Digital transformation"
+    },
+    {
+      "ar": "بناء الفرق وقيادتها",
+      "en": "Team building & leadership"
+    }
+  ],
+  "tips_title_ar": "من دفتر خبرتي",
+  "tips_title_en": "From my notebook",
+  "tips_lead_ar": "ثلاث قواعد تعلّمتها في الإدارة والتسويق، وأعود إليها كل يوم.",
+  "tips_lead_en": "Three rules I learned in management and marketing, and come back to every day.",
+  "tips": [
+    {
+      "title_ar": "الهدف الذي لا يُقاس لا يُدار",
+      "text_ar": "حوّل كل هدف استراتيجي إلى رقم واضح، ومسؤول واحد عنه، وموعد محدد. الخطط التي تبقى عبارات جميلة في العروض التقديمية لا تتحرك، أما التي تُتابع شهريًا بمؤشر واحد فتنجز وحدها نصف الطريق.",
+      "title_en": "If you can't measure it, you can't manage it",
+      "text_en": "Turn every strategic goal into a clear number, one owner and a deadline. Plans that stay as nice phrases in a slide deck never move. Plans tracked monthly against one indicator get halfway there on their own."
+    },
+    {
+      "title_ar": "ابدأ من مشكلة العميل لا من منتجك",
+      "text_ar": "العميل لا يبحث عن مزاياك، بل عن حل لمشكلته. اسأل قبل أي حملة: ما الذي يؤرقه؟ وبأي كلمات يبحث عنه؟ حين تكتب بلغة عميلك، يصبح تسويقك إجابة ينتظرها، لا إعلانًا يتجاوزه.",
+      "title_en": "Start from the customer's problem, not your product",
+      "text_en": "Customers aren't looking for your features; they want their problem solved. Before any campaign, ask what keeps them up at night and what words they search with. Write in their language and your marketing becomes an answer they were waiting for, not an ad they skip."
+    },
+    {
+      "title_ar": "الثقة أغلى ما تملكه المؤسسة",
+      "text_ar": "في الأزمات، الصراحة السريعة تحمي السمعة أكثر من الصمت الطويل. قل ما تعرفه، وما تفعله، ومتى تعود بالجديد. السمعة تُبنى في سنوات وقد تهتز في ساعة، فاجعل الشفافية عادة قبل أن تصبح ضرورة.",
+      "title_en": "Trust is your organization's most valuable asset",
+      "text_en": "In a crisis, fast honesty protects a reputation better than long silence. Say what you know, what you are doing, and when you will update. Reputations take years to build and can shake in an hour, so make transparency a habit before it becomes a necessity."
+    }
+  ],
+  "jobs": [
+    {
+      "years_ar": "2021 - الآن",
+      "role_ar": "رئيس العمليات التنفيذي (COO)",
+      "org_ar": "دلالة للوساطة والاستثمار القابضة - الدوحة",
+      "desc_ar": "قيادة استراتيجيات النمو والتحول الرقمي، ومتابعة مؤشرات الأداء الاستراتيجية للمجموعة وشركاتها التابعة، والإشراف على علاقات المستثمرين.",
+      "years_en": "2021 - Present",
+      "role_en": "Chief Operating Officer (COO)",
+      "org_en": "Dlala Brokerage & Investment Holding - Doha",
+      "desc_en": "Leading growth strategy and digital transformation, tracking strategic KPIs across the group and its subsidiaries, and overseeing investor relations."
+    },
+    {
+      "years_ar": "2005 - 2021",
+      "role_ar": "مدير التسويق والاتصال للمجموعة",
+      "org_ar": "دلالة للوساطة والاستثمار القابضة - الدوحة",
+      "desc_ar": "إدارة حملات إعلامية في قطر و7 دول عربية، وبناء شراكات مع كبرى وسائل الإعلام، والعمل متحدثًا رسميًا للشركة.",
+      "years_en": "2005 - 2021",
+      "role_en": "Group Marketing & Communications Manager",
+      "org_en": "Dlala Brokerage & Investment Holding - Doha",
+      "desc_en": "Ran media campaigns in Qatar and 7 Arab countries, built partnerships with leading outlets, and served as official spokesperson."
+    },
+    {
+      "years_ar": "2005 - 2021",
+      "role_ar": "أمين سر مجلس الإدارة",
+      "org_ar": "دلالة للوساطة والاستثمار القابضة - الدوحة",
+      "desc_ar": "تنظيم اجتماعات المجلس واللجان والجمعية العامة، ومتابعة تنفيذ القرارات وسياسات الحوكمة.",
+      "years_en": "2005 - 2021",
+      "role_en": "Board of Directors Secretary",
+      "org_en": "Dlala Brokerage & Investment Holding - Doha",
+      "desc_en": "Organized board, committee and general assembly meetings, and followed up on resolutions and governance policies."
+    },
+    {
+      "years_ar": "1998 - 2005",
+      "role_ar": "صحفي ثم محرر أول",
+      "org_ar": "وكالة أنباء الشرق الأوسط - القاهرة",
+      "desc_ar": "الترجمة والتحرير في الديسك الخارجي والمجلة الاقتصادية وإدارة الإنترنت والإعلام الجديد.",
+      "years_en": "1998 - 2005",
+      "role_en": "Journalist, then Senior Editor",
+      "org_en": "Middle East News Agency - Cairo",
+      "desc_en": "Translation and editing on the foreign desk, the economic magazine and the internet and new media department."
+    }
+  ],
+  "education": [
+    {
+      "ar": "ماجستير إدارة الأعمال MBA - الجامعة الأمريكية بالقاهرة 2011",
+      "en": "MBA, Strategic Planning - American University in Cairo, 2011"
+    },
+    {
+      "ar": "بكالوريوس الإعلام - جامعة الزقازيق 1998",
+      "en": "BA, Mass Communication - Zagazig University, 1998"
+    },
+    {
+      "ar": "دبلوم العلاقات العامة - معهد الجزيرة للإعلام",
+      "en": "Public Relations Diploma - Al Jazeera Media Institute"
+    }
+  ]
+}

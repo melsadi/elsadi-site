@@ -1,0 +1,184 @@
+{
+  "tracks": [
+    {
+      "name_ar": "التسويق الإلكتروني",
+      "name_en": "Digital Marketing",
+      "courses": [
+        {
+          "id": "content-launch",
+          "title_ar": "انطلاق المحتوى: صياغة المحتوى الفعّال للمنصات الرقمية",
+          "title_en": "Content Launch: Writing Effective Content for Digital Platforms",
+          "audience_ar": "للمسوقين المبتدئين وكتاب المحتوى ورواد الأعمال.",
+          "audience_en": "For new marketers, content writers and entrepreneurs.",
+          "level_ar": "تأسيسي",
+          "level_en": "Foundation",
+          "status": "soon",
+          "pdf": "",
+          "video": ""
+        },
+        {
+          "id": "seo-beginners",
+          "title_ar": "مهارات السيو للمبتدئين: كيف تجعل محركات البحث تجدك",
+          "title_en": "SEO for Beginners: Getting Found by Search Engines",
+          "audience_ar": "للمدونين ومطوري الويب ومن يدير موقعًا إلكترونيًا.",
+          "audience_en": "For bloggers, web developers and website owners.",
+          "level_ar": "تأسيسي",
+          "level_en": "Foundation",
+          "status": "soon",
+          "pdf": "",
+          "video": ""
+        },
+        {
+          "id": "social-media",
+          "title_ar": "إدارة حسابات التواصل: بناء وتفعيل الحضور على السوشيال ميديا",
+          "title_en": "Social Media Management: Building an Active Presence",
+          "audience_ar": "لمنسقي التواصل الاجتماعي وأصحاب الحسابات التجارية.",
+          "audience_en": "For social media coordinators and business account owners.",
+          "level_ar": "تأسيسي",
+          "level_en": "Foundation",
+          "status": "soon",
+          "pdf": "",
+          "video": ""
+        },
+        {
+          "id": "growth-hacking",
+          "title_ar": "استراتيجيات النمو الرقمي المتقدمة (Growth Hacking)",
+          "title_en": "Advanced Digital Growth Strategies (Growth Hacking)",
+          "audience_ar": "لقادة النمو ومتخصصي التحويل والمسوقين ذوي الخبرة.",
+          "audience_en": "For growth leads, CRO specialists and experienced marketers.",
+          "level_ar": "متقدم",
+          "level_en": "Advanced",
+          "status": "soon",
+          "pdf": "",
+          "video": ""
+        },
+        {
+          "id": "advanced-seo",
+          "title_ar": "هندسة السيو المتقدمة: استراتيجيات الأداء والتحليل العميق",
+          "title_en": "Advanced SEO Engineering: Performance and Deep Analytics",
+          "audience_ar": "لمتخصصي السيو وقادة فرق التسويق الرقمي.",
+          "audience_en": "For SEO specialists and digital marketing team leads.",
+          "level_ar": "متقدم",
+          "level_en": "Advanced",
+          "status": "soon",
+          "pdf": "",
+          "video": ""
+        }
+      ]
+    },
+    {
+      "name_ar": "العلاقات العامة",
+      "name_en": "Public Relations",
+      "courses": [
+        {
+          "id": "press-release",
+          "title_ar": "إتقان البيان الصحفي: فن الكتابة الإعلامية المؤثرة",
+          "title_en": "Mastering the Press Release",
+          "audience_ar": "لمتخصصي العلاقات العامة ومدراء الاتصال والمتحدثين الرسميين.",
+          "audience_en": "For PR specialists, communication managers and spokespeople.",
+          "level_ar": "تطبيقي",
+          "level_en": "Practical",
+          "status": "soon",
+          "pdf": "",
+          "video": ""
+        },
+        {
+          "id": "digital-pr",
+          "title_ar": "العلاقات العامة الرقمية: إدارة الوجود والسمعة على الإنترنت",
+          "title_en": "Digital PR: Managing Online Presence and Reputation",
+          "audience_ar": "لمتخصصي الاتصال المؤسسي ومدراء السمعة الرقمية.",
+          "audience_en": "For corporate communication and online reputation managers.",
+          "level_ar": "متوسط",
+          "level_en": "Intermediate",
+          "status": "soon",
+          "pdf": "",
+          "video": ""
+        },
+        {
+          "id": "crisis",
+          "title_ar": "إدارة الأزمات: التعرف على المخاطر والخطوات الأولى للاستجابة",
+          "title_en": "Crisis Management: Spotting Risks and First Response",
+          "audience_ar": "لفرق الاتصال والمدراء التنفيذيين ومتخصصي المخاطر.",
+          "audience_en": "For communication teams, executives and risk specialists.",
+          "level_ar": "تأسيسي",
+          "level_en": "Foundation",
+          "status": "soon",
+          "pdf": "",
+          "video": ""
+        }
+      ]
+    },
+    {
+      "name_ar": "العروض التقديمية ومخاطبة الجمهور",
+      "name_en": "Presentation & Persuasion",
+      "courses": [
+        {
+          "id": "slides",
+          "title_ar": "تصميم شرائح العرض البصرية: البساطة هي القوة",
+          "title_en": "Visual Slide Design: Simplicity Is Power",
+          "audience_ar": "لكل من يصمم عروض مبيعات أو تدريب أو عروضًا داخلية.",
+          "audience_en": "For anyone building sales, training or internal decks.",
+          "level_ar": "تطبيقي",
+          "level_en": "Practical",
+          "status": "soon",
+          "pdf": "",
+          "video": ""
+        },
+        {
+          "id": "exec-persuasion",
+          "title_ar": "الإقناع التنفيذي: تصميم عروض لصناع القرار",
+          "title_en": "Executive Persuasion: Presenting to Decision-Makers",
+          "audience_ar": "للمدراء التنفيذيين ومديري المشاريع ورؤساء الأقسام.",
+          "audience_en": "For executives, project managers and department heads.",
+          "level_ar": "متقدم",
+          "level_en": "Advanced",
+          "status": "soon",
+          "pdf": "",
+          "video": ""
+        }
+      ]
+    },
+    {
+      "name_ar": "الذكاء الاصطناعي",
+      "name_en": "AI Applications",
+      "courses": [
+        {
+          "id": "gen-ai",
+          "title_ar": "الذكاء الاصطناعي التوليدي: الأدوات والإنتاجية",
+          "title_en": "Generative AI: Tools and Productivity",
+          "audience_ar": "للمهنيين في جميع المجالات والجدد على أدوات الذكاء الاصطناعي.",
+          "audience_en": "For professionals in every field who are new to AI tools.",
+          "level_ar": "تأسيسي",
+          "level_en": "Foundation",
+          "status": "soon",
+          "pdf": "",
+          "video": ""
+        },
+        {
+          "id": "prompting",
+          "title_ar": "صياغة الأوامر الاحترافية (Prompt Engineering)",
+          "title_en": "Professional Prompt Engineering",
+          "audience_ar": "لمستخدمي أدوات الذكاء الاصطناعي ومتخصصي المحتوى والتسويق.",
+          "audience_en": "For regular AI users and content and marketing specialists.",
+          "level_ar": "تطبيقي",
+          "level_en": "Practical",
+          "status": "soon",
+          "pdf": "",
+          "video": ""
+        },
+        {
+          "id": "ai-comms",
+          "title_ar": "الذكاء الاصطناعي في الاتصال المؤسسي: صياغة المسودات وتوقع المخاطر",
+          "title_en": "AI in Corporate Communication: Drafting and Risk Foresight",
+          "audience_ar": "لمتخصصي الاتصال المؤسسي ومديري العلاقات العامة.",
+          "audience_en": "For corporate communication specialists and PR managers.",
+          "level_ar": "متخصص",
+          "level_en": "Specialist",
+          "status": "soon",
+          "pdf": "",
+          "video": ""
+        }
+      ]
+    }
+  ]
+}

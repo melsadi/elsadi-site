@@ -3,8 +3,10 @@
   "name": "elsadisite",
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
+  // Builds dist/ from content/ before every deploy (content is edited in /admin)
+  "build": { "command": "node tools/build.mjs" },
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },

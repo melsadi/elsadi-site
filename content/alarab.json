@@ -1,0 +1,62 @@
+{
+  "writer_url": "https://alarab.qa/opinion/writer/678-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D9%8A",
+  "total": 51,
+  "articles": [
+    {
+      "topic": "econ",
+      "date": "2026-05-05",
+      "url": "https://alarab.qa/opinion/05/05/2026/نفط-130-دولارا-عبء-عالمي-جديد",
+      "title_ar": "نفط 130 دولارًا.. عبء عالمي جديد",
+      "title_en": "$130 Oil: A New Global Burden"
+    },
+    {
+      "topic": "tech",
+      "date": "2026-04-28",
+      "url": "https://alarab.qa/opinion/28/04/2026/التكنولوجيا-تعيد-تعريف-السيادة",
+      "title_ar": "التكنولوجيا تعيد تعريف السيادة",
+      "title_en": "Technology Is Redefining Sovereignty"
+    },
+    {
+      "topic": "econ",
+      "date": "2026-04-14",
+      "url": "https://alarab.qa/opinion/14/04/2026/الذهب-أحلام-الصعود-وصدمة-الواقع",
+      "title_ar": "الذهب.. أحلام الصعود.. وصدمة الواقع",
+      "title_en": "Gold: Dreams of a Rally, and a Reality Check"
+    },
+    {
+      "topic": "econ",
+      "date": "2025-12-27",
+      "url": "https://alarab.qa/opinion/27/12/2025/صعود-الذهب-مرآة-لقلق-عالمي",
+      "title_ar": "صعود الذهب.. مرآة لقلق عالمي",
+      "title_en": "Gold's Rise Mirrors Global Anxiety"
+    },
+    {
+      "topic": "econ",
+      "date": "2025-12-16",
+      "url": "https://alarab.qa/opinion/16/12/2025/هل-أصبح-التباطؤ-الاقتصادي-هو-الوضع-الطبيعي-الجديد",
+      "title_ar": "هل أصبح التباطؤ الاقتصادي هو «الوضع الطبيعي» الجديد؟",
+      "title_en": "Is Economic Slowdown the New Normal?"
+    },
+    {
+      "topic": "tech",
+      "date": "2025-08-04",
+      "url": "https://alarab.qa/opinion/04/08/2025/الذكاء-الاصطناعي-والتحديات-في-العالم-الرقمي",
+      "title_ar": "الذكاء الاصطناعي والتحديات في العالم الرقمي",
+      "title_en": "Artificial Intelligence and the Challenges of the Digital World"
+    },
+    {
+      "topic": "tech",
+      "date": "2025-07-28",
+      "url": "https://alarab.qa/opinion/28/07/2025/كيف-تعيد-الخوارزميات-تشكيل-الاقتصاد-العالمي",
+      "title_ar": "كيف تعيد الخوارزميات تشكيل الاقتصاد العالمي؟",
+      "title_en": "How Algorithms Are Reshaping the Global Economy"
+    },
+    {
+      "topic": "tech",
+      "date": "2025-06-30",
+      "url": "https://alarab.qa/opinion/30/06/2025/التسوق-الرقمي-راحة-بكلفة-خفية",
+      "title_ar": "التسوق الرقمي... راحةٌ بكلفةٍ خفية",
+      "title_en": "Digital Shopping: Convenience at a Hidden Cost"
+    }
+  ]
+}

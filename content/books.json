@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "id": "seo-48",
+      "category": "management",
+      "cover": "/assets/img/book-seo.webp",
+      "file": "https://drive.google.com/uc?export=download&id=1npRtTziqyZbaLTxxTkOkwwbJijFmJq1I",
+      "title_ar": "48 قانونًا للسيطرة على السيو",
+      "desc_ar": "قواعد عملية في تحسين الظهور في محركات البحث: من فهم نية الباحث إلى السيو التقني وبناء المحتوى.",
+      "title_en": "48 Laws of Power on SEO",
+      "desc_en": "Practical rules for search visibility, from search intent to technical SEO and content."
+    },
+    {
+      "id": "digital-marketer-2026",
+      "category": "management",
+      "cover": "/assets/img/book-digital-marketer-2026.webp",
+      "file": "https://drive.google.com/uc?export=download&id=1qNsgRVRXAOsuL7h5w7hTstMFV8ltOzEh",
+      "title_ar": "المسوق الرقمي في 2026",
+      "desc_ar": "خريطة المسوق للعام الجديد: ثورة الذكاء الاصطناعي، ومستقبل المحتوى، وGEO مقابل SEO، والبيانات والخصوصية، والتجارة الاجتماعية.",
+      "title_en": "The Digital Marketer in 2026",
+      "desc_en": "A marketer's map for the new year: the AI shift, the future of content, GEO vs SEO, data and privacy, and social commerce."
+    },
+    {
+      "id": "digital-consumer",
+      "category": "management",
+      "cover": "/assets/img/book-consumer.webp",
+      "file": "https://drive.google.com/uc?export=download&id=1vtuiHT4PFrgyjb9jjZyirPLc9n5peoEr",
+      "title_ar": "سلوك المستهلك الرقمي",
+      "desc_ar": "دليل تحليلي لفهم الرحلة الرقمية للعميل واتخاذ القرار التسويقي الذكي، من التتبع إلى التخصيص الفائق.",
+      "title_en": "Digital Consumer Behavior",
+      "desc_en": "An analytical guide to the customer's digital journey and smarter marketing decisions, from tracking to hyper-personalization."
+    },
+    {
+      "id": "backlinks",
+      "category": "management",
+      "cover": "/assets/img/book-backlinks.webp",
+      "file": "https://drive.google.com/uc?export=download&id=1xNg53mRA1W5EHknohj-Gjmn8ueLOxdQw",
+      "title_ar": "أسرار بناء الروابط الخلفية",
+      "desc_ar": "خطوة بخطوة لتحقيق النجاح الرقمي، بأمثلة عملية واستراتيجيات مدروسة لبناء روابط قوية لموقعك.",
+      "title_en": "Secrets of Building Backlinks",
+      "desc_en": "A step-by-step guide with practical examples and proven strategies for earning strong links."
+    },
+    {
+      "id": "idh-qamu",
+      "category": "faith",
+      "cover": "/assets/img/book-idh-qamu.webp",
+      "file": "https://drive.google.com/uc?export=download&id=1oOtn1DQ1evI3PZRkrL3To_e4Y9ZmCjFZ",
+      "title_ar": "إذ قاموا فقالوا",
+      "desc_ar": "حين يسبق الفعلُ القولَ: مرجع تنفيذي في فقه القيام والعمل والاجتهاد، بنصوص موثّقة من كتب أهل العلم.",
+      "title_en": "Idh Qamu Faqalu",
+      "desc_en": "When action comes before words: a practical guide to rising, working and striving, with documented scholarly sources."
+    },
+    {
+      "id": "iftiqar",
+      "category": "faith",
+      "cover": "/assets/img/book-iftiqar.webp",
+      "file": "https://drive.google.com/uc?export=download&id=1TxQmKg3qU-Qh2yT5pbIdGZGvi6xEJeWw",
+      "title_ar": "الافتقار إلى الله",
+      "desc_ar": "الباب الذي لا يُغلق: كتاب عملي يقود القارئ ليعيش الافتقار إلى الله حالًا في القلب، مع نصوص موثّقة من كتب ابن القيم وغيره.",
+      "title_en": "Need for God",
+      "desc_en": "The door that never closes: a practical book on living one's need for God as a state of the heart, drawing on Ibn al-Qayyim and others."
+    },
+    {
+      "id": "al-midmar",
+      "category": "faith",
+      "cover": "/assets/img/book-al-midmar.webp",
+      "file": "https://drive.google.com/uc?export=download&id=1cKeAHpvDZz1zq0FM7T-Tyz2k574ZANsD",
+      "title_ar": "المضمار: لنحيا مع رمضان",
+      "desc_ar": "دليل عملي لاغتنام شهر رمضان، بخطط وجداول متابعة يومية.",
+      "title_en": "Al-Midmar: Living Ramadan",
+      "desc_en": "A practical guide to making the most of Ramadan, with plans and daily tracking sheets."
+    },
+    {
+      "id": "password",
+      "category": "novels",
+      "cover": "/assets/img/book-password.webp",
+      "file": "https://drive.google.com/uc?export=download&id=15ZubMVDkCqLq6b82v_7BZRlaPiXpICdW",
+      "title_ar": "كلمة مرور",
+      "desc_ar": "رواية بوليسية مشوّقة تتكشّف أسرارها مع كل صفحة.",
+      "title_en": "Password",
+      "desc_en": "A gripping detective novel whose secrets unfold page by page."
+    }
+  ]
+}

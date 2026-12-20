@@ -4,14 +4,14 @@
   const ar = document.documentElement.lang === 'ar';
   const T = ar ? {
     sending: 'جارٍ الإرسال…', fail: 'تعذّر الإرسال، حاول مرة أخرى.',
-    doneBook: 'تم! يمكنك تحميل الكتاب الآن، وأرسلنا الرابط إلى بريدك أيضًا.',
+    doneBook: 'تم! يمكنك التحميل الآن.',
     doneCourse: 'تم تسجيلك! سنرسل لك رسالة فور إطلاق الدورة.',
-    download: 'تحميل الكتاب (PDF)', thanks: 'شكرًا لك، تم الاشتراك في النشرة.'
+    download: 'افتح الملف', thanks: 'شكرًا لك، تم الاشتراك في النشرة.'
   } : {
     sending: 'Sending…', fail: 'Could not send. Please try again.',
-    doneBook: 'Done! You can download the book now. We also emailed you the link.',
+    doneBook: 'Done! You can download it now.',
     doneCourse: 'You are on the list! We will email you as soon as the course launches.',
-    download: 'Download the book (PDF)', thanks: 'Thank you, you are subscribed.'
+    download: 'Open the file', thanks: 'Thank you, you are subscribed.'
   };
 
   // Years of experience since 1998, always current
@@ -32,7 +32,7 @@
   };
 
   // Reveal on scroll
-  const revealSel = '.sec-h, .lead, .art-count, .art, .two>div, .skills>div, .job, .chips, .tip, .book, .track, .nl, .ct, .stat';
+  const revealSel = '.sec-h, .art-count, .art, .two>div, .skills>div, .job, .chips, .tip-card, .book, .track, .nl, .ct, .stat, .post';
   document.querySelectorAll(revealSel).forEach(el => el.classList.add('rv'));
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     entries.forEach(en => {
@@ -120,9 +120,9 @@
         store.set({ name: data.name, email: data.email });
         form.hidden = true; result.hidden = false;
         const p = document.createElement('p');
-        p.textContent = current.type === 'book' ? T.doneBook : T.doneCourse;
+        p.textContent = current.file ? T.doneBook : T.doneCourse;
         result.appendChild(p);
-        if (current.type === 'book' && current.file) {
+        if (current.file) {
           const a = document.createElement('a');
           a.className = 'btn btn-primary'; a.href = current.file; a.target = '_blank'; a.rel = 'noopener';
           a.textContent = T.download;
@@ -136,14 +136,34 @@
     });
   }
 
-  // Newsletter
-  const nl = document.getElementById('nl-form');
-  if (nl) nl.addEventListener('submit', async (e) => {
+  // Newsletter forms
+  document.querySelectorAll('form[data-nl]').forEach(nl => nl.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const msg = document.getElementById('nl-msg');
+    const msg = nl.nextElementSibling;
     try {
       await subscribe({ email: nl.email.value.trim(), type: 'newsletter', item: 'newsletter', lang: document.documentElement.lang });
       msg.textContent = T.thanks; nl.reset();
     } catch { msg.textContent = T.fail; }
-  });
+  }));
+
+  // Blog: category filter + search
+  const cbtns = [...document.querySelectorAll('.cat-filters button')];
+  const q = document.getElementById('q');
+  const applyBlog = () => {
+    const cat = (cbtns.find(b => b.getAttribute('aria-pressed') === 'true') || {}).dataset?.cat || 'all';
+    const term = (q && q.value || '').trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll('.featured, .posts .post').forEach(el => {
+      const ok = (cat === 'all' || el.dataset.cat === cat) && (!term || (el.dataset.q || '').includes(term));
+      el.hidden = !ok; if (ok) { shown++; el.classList.add('in'); }
+    });
+    const em = document.querySelector('.empty'); if (em) em.hidden = shown > 0;
+  };
+  cbtns.forEach(b => b.addEventListener('click', () => { cbtns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); applyBlog(); }));
+  if (q) q.addEventListener('input', applyBlog);
+
+  // Copy link
+  document.querySelectorAll('.copy-link').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); const t = b.textContent; b.textContent = b.dataset.done; setTimeout(() => { b.textContent = t; }, 1600); } catch {}
+  }));
 })();

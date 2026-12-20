@@ -1,0 +1,245 @@
+# Admin panel for elsadi.net (Sveltia CMS). Open https://elsadi.net/admin/
+# Every save is a commit to GitHub; Cloudflare rebuilds and publishes the site in about a minute.
+backend:
+  name: github
+  repo: melsadi/elsadi-site
+  branch: main
+  commit_messages:
+    create: "إضافة {{collection}}: {{slug}}"
+    update: "تحديث {{collection}}: {{slug}}"
+    delete: "حذف {{collection}}: {{slug}}"
+    uploadMedia: "رفع ملف: {{path}}"
+    deleteMedia: "حذف ملف: {{path}}"
+
+site_url: https://elsadi.net
+display_url: https://elsadi.net
+logo_url: /favicon.svg
+media_folder: public/uploads
+public_folder: /uploads
+
+i18n:
+  structure: multiple_files
+  locales: [ar, en]
+  default_locale: ar
+
+collections:
+  # ---------------- Blog ----------------
+  - name: blog
+    label: "المدونة"
+    label_singular: "مقال"
+    folder: content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    i18n: true
+    slug: "{{fields.slug}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: "مسودات", field: draft, pattern: true }
+    fields:
+      - { name: title, label: "العنوان", widget: string, i18n: true }
+      - { name: slug, label: "رابط المقال (بالإنجليزية وبشرطات، مثل new-manager-guide)", widget: string, i18n: duplicate, pattern: ['^[a-z0-9-]+$', "حروف إنجليزية صغيرة وأرقام وشرطات فقط"] }
+      - { name: description, label: "وصف قصير (يظهر في البطاقات ونتائج البحث)", widget: text, i18n: true }
+      - name: category
+        label: "التصنيف"
+        widget: select
+        i18n: duplicate
+        options:
+          - { label: "الإدارة والقيادة", value: management }
+          - { label: "التسويق الرقمي", value: marketing }
+          - { label: "الاقتصاد والأسواق", value: economy }
+          - { label: "الذكاء الاصطناعي في الأعمال", value: ai }
+          - { label: "ديني وثقافي", value: faith }
+      - { name: date, label: "تاريخ النشر", widget: datetime, time_format: false, format: "YYYY-MM-DD", i18n: duplicate }
+      - { name: cover, label: "صورة الغلاف (اختياري)", widget: image, required: false, i18n: duplicate }
+      - { name: cover_text, label: "نص الغلاف إن لم توجد صورة (كلمتان أو ثلاث)", widget: string, required: false, i18n: true }
+      - name: summary
+        label: "الخلاصة في نقاط"
+        widget: list
+        required: false
+        i18n: true
+        field: { name: point, label: "نقطة", widget: string }
+      - { name: download_url, label: "رابط ملف مرفق للتحميل (Google Drive، اختياري)", widget: string, required: false, i18n: duplicate }
+      - { name: download_title, label: "اسم الملف المرفق", widget: string, required: false, i18n: true }
+      - { name: draft, label: "مسودة (لا تُنشر)", widget: boolean, default: false, i18n: duplicate }
+      - { name: body, label: "نص المقال", widget: markdown, i18n: true, hint: "العناوين الرئيسية بـ ## تظهر في فهرس المقال. لصندوق نصيحة ابدأ الاقتباس بعبارة **نصيحة من الخبرة:**" }
+
+  # ---------------- Books ----------------
+  - name: books
+    label: "الكتب"
+    files:
+      - name: books
+        label: "قائمة الكتب"
+        file: content/books.json
+        fields:
+          - name: items
+            label: "الكتب"
+            label_singular: "كتاب"
+            widget: list
+            summary: "{{fields.title_ar}}"
+            fields:
+              - { name: id, label: "المعرّف (بالإنجليزية، لا تغيّره بعد النشر)", widget: string }
+              - name: category
+                label: "القسم"
+                widget: select
+                options:
+                  - { label: "الإدارة والتسويق", value: management }
+                  - { label: "كتب دينية وثقافية", value: faith }
+                  - { label: "روايات بوليسية", value: novels }
+              - { name: cover, label: "الغلاف", widget: image }
+              - { name: file, label: "رابط ملف PDF على Google Drive", widget: string }
+              - { name: title_ar, label: "العنوان بالعربية", widget: string }
+              - { name: desc_ar, label: "الوصف بالعربية", widget: text }
+              - { name: title_en, label: "Title (English)", widget: string }
+              - { name: desc_en, label: "Description (English)", widget: text }
+
+  # ---------------- Courses ----------------
+  - name: courses
+    label: "الدورات"
+    files:
+      - name: courses
+        label: "المسارات والدورات"
+        file: content/courses.json
+        fields:
+          - name: tracks
+            label: "المسارات"
+            label_singular: "مسار"
+            widget: list
+            summary: "{{fields.name_ar}}"
+            fields:
+              - { name: name_ar, label: "اسم المسار بالعربية", widget: string }
+              - { name: name_en, label: "Track name (English)", widget: string }
+              - name: courses
+                label: "الدورات"
+                label_singular: "دورة"
+                widget: list
+                summary: "{{fields.title_ar}} ({{fields.status}})"
+                fields:
+                  - { name: id, label: "المعرّف (بالإنجليزية)", widget: string }
+                  - { name: title_ar, label: "العنوان بالعربية", widget: string }
+                  - { name: title_en, label: "Title (English)", widget: string }
+                  - { name: audience_ar, label: "الفئة المستهدفة بالعربية", widget: string }
+                  - { name: audience_en, label: "Audience (English)", widget: string }
+                  - { name: level_ar, label: "المستوى بالعربية", widget: string }
+                  - { name: level_en, label: "Level (English)", widget: string }
+                  - name: status
+                    label: "الحالة"
+                    widget: select
+                    options:
+                      - { label: "قريبًا (قائمة انتظار)", value: soon }
+                      - { label: "متاحة", value: available }
+                  - { name: pdf, label: "رابط ملف PDF على Google Drive", widget: string, required: false }
+                  - { name: video, label: "رابط الفيديو على يوتيوب", widget: string, required: false }
+
+  # ---------------- Al Arab ----------------
+  - name: alarab
+    label: "مقالات جريدة العرب"
+    files:
+      - name: alarab
+        label: "مقالاتي في جريدة العرب"
+        file: content/alarab.json
+        fields:
+          - { name: writer_url, label: "رابط صفحة الكاتب", widget: string }
+          - { name: total, label: "عدد المقالات المنشورة (يظهر في العدّاد)", widget: number, value_type: int }
+          - name: articles
+            label: "المقالات المعروضة (4 على الأقل لكل قسم، الأحدث أولًا)"
+            label_singular: "مقال"
+            widget: list
+            summary: "{{fields.date}} · {{fields.title_ar}}"
+            fields:
+              - name: topic
+                label: "القسم"
+                widget: select
+                options:
+                  - { label: "اقتصاد وأسواق", value: econ }
+                  - { label: "تقنية وذكاء اصطناعي", value: tech }
+              - { name: date, label: "تاريخ النشر", widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+              - { name: url, label: "رابط المقال", widget: string }
+              - { name: title_ar, label: "العنوان بالعربية", widget: string }
+              - { name: title_en, label: "Title (English translation)", widget: string }
+
+  # ---------------- Home page ----------------
+  - name: pages
+    label: "الصفحة الرئيسية والإعدادات"
+    files:
+      - name: home
+        label: "محتوى الصفحة الرئيسية"
+        file: content/home.json
+        fields:
+          - { name: tag_ar, label: "الوسم الأول بالعربية", widget: string }
+          - { name: tag_en, label: "First tag (English)", widget: string }
+          - { name: tag2_ar, label: "الوسم الثاني بالعربية", widget: string }
+          - { name: tag2_en, label: "Second tag (English)", widget: string }
+          - { name: hero_ar, label: "النص التعريفي بعد عدد سنوات الخبرة (عربي)", widget: text }
+          - { name: hero_en, label: "Intro text after the years number (English)", widget: text }
+          - name: stats
+            label: "الأرقام"
+            widget: list
+            summary: "{{fields.value}} {{fields.label_ar}}"
+            hint: "اكتب {years} لعدد سنوات الخبرة المحسوب تلقائيًا، أو {books} لعدد الكتب"
+            fields:
+              - { name: value, label: "الرقم", widget: string }
+              - { name: label_ar, label: "الوصف بالعربية", widget: string }
+              - { name: label_en, label: "Label (English)", widget: string }
+          - { name: badge_title_ar, label: "المنصب تحت الصورة (عربي)", widget: string }
+          - { name: badge_title_en, label: "Title under photo (English)", widget: string }
+          - { name: badge_org_ar, label: "الجهة تحت الصورة (عربي)", widget: string }
+          - { name: badge_org_en, label: "Organization under photo (English)", widget: string }
+          - { name: about_ar, label: "من أنا (عربي، افصل الفقرات بسطر فارغ)", widget: text }
+          - { name: about_en, label: "About me (English, blank line between paragraphs)", widget: text }
+          - name: skills
+            label: "المهارات"
+            widget: list
+            summary: "{{fields.ar}}"
+            fields:
+              - { name: ar, label: "عربي", widget: string }
+              - { name: en, label: "English", widget: string }
+          - { name: tips_title_ar, label: "عنوان قسم النصائح (عربي)", widget: string }
+          - { name: tips_title_en, label: "Tips section title (English)", widget: string }
+          - { name: tips_lead_ar, label: "مقدمة قسم النصائح (عربي)", widget: text }
+          - { name: tips_lead_en, label: "Tips intro (English)", widget: text }
+          - name: tips
+            label: "النصائح"
+            widget: list
+            summary: "{{fields.title_ar}}"
+            fields:
+              - { name: title_ar, label: "العنوان بالعربية", widget: string }
+              - { name: text_ar, label: "النص بالعربية", widget: text }
+              - { name: title_en, label: "Title (English)", widget: string }
+              - { name: text_en, label: "Text (English)", widget: text }
+          - name: jobs
+            label: "المسيرة المهنية"
+            widget: list
+            summary: "{{fields.years_ar}} · {{fields.role_ar}}"
+            fields:
+              - { name: years_ar, label: "الفترة (عربي)", widget: string }
+              - { name: role_ar, label: "المنصب (عربي)", widget: string }
+              - { name: org_ar, label: "الجهة (عربي)", widget: string }
+              - { name: desc_ar, label: "الوصف (عربي)", widget: text }
+              - { name: years_en, label: "Period (English)", widget: string }
+              - { name: role_en, label: "Role (English)", widget: string }
+              - { name: org_en, label: "Organization (English)", widget: string }
+              - { name: desc_en, label: "Description (English)", widget: text }
+          - name: education
+            label: "التعليم والشهادات"
+            widget: list
+            summary: "{{fields.ar}}"
+            fields:
+              - { name: ar, label: "عربي", widget: string }
+              - { name: en, label: "English", widget: string }
+      - name: site
+        label: "بيانات التواصل والإعدادات"
+        file: content/site.json
+        fields:
+          - { name: email, label: "البريد الإلكتروني", widget: string }
+          - { name: whatsapp, label: "رقم واتساب (أرقام فقط مع مفتاح الدولة)", widget: string }
+          - { name: linkedin, label: "رابط لينكدإن", widget: string }
+          - { name: youtube, label: "رابط قناة يوتيوب", widget: string }
+          - { name: career_start_year, label: "سنة بداية المسيرة (لحساب سنوات الخبرة)", widget: number, value_type: int }
+          - { name: name_ar, label: "الاسم بالعربية", widget: string }
+          - { name: name_en, label: "Name (English)", widget: string }
+          - { name: seo_title_ar, label: "عنوان الموقع لمحركات البحث (عربي)", widget: string }
+          - { name: seo_title_en, label: "SEO title (English)", widget: string }
+          - { name: seo_description_ar, label: "وصف الموقع لمحركات البحث (عربي)", widget: text }
+          - { name: seo_description_en, label: "SEO description (English)", widget: text }
