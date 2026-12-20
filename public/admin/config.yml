@@ -40,7 +40,7 @@ collections:
     fields:
       - { name: title, label: "العنوان", widget: string, i18n: true }
       - { name: slug, label: "رابط المقال (بالإنجليزية وبشرطات، مثل new-manager-guide)", widget: string, i18n: duplicate, pattern: ['^[a-z0-9-]+$', "حروف إنجليزية صغيرة وأرقام وشرطات فقط"] }
-      - { name: description, label: "وصف قصير (يظهر في البطاقات ونتائج البحث)", widget: text, i18n: true }
+      - { name: description, label: "وصف قصير لمحركات البحث (بين 120 و160 حرفًا)", widget: text, i18n: true }
       - name: category
         label: "التصنيف"
         widget: select
@@ -52,7 +52,8 @@ collections:
           - { label: "الذكاء الاصطناعي في الأعمال", value: ai }
           - { label: "ديني وثقافي", value: faith }
       - { name: date, label: "تاريخ النشر", widget: datetime, time_format: false, format: "YYYY-MM-DD", i18n: duplicate }
-      - { name: cover, label: "صورة الغلاف (اختياري)", widget: image, required: false, i18n: duplicate }
+      - { name: updated, label: "تاريخ آخر تحديث (اختياري، عند تعديل مقال قديم)", widget: datetime, time_format: false, format: "YYYY-MM-DD", required: false, i18n: duplicate }
+      - { name: cover, label: "صورة الغلاف (اختياري، يفضّل 1200×630 لأنها تظهر عند المشاركة)", widget: image, required: false, i18n: duplicate }
       - { name: cover_text, label: "نص الغلاف إن لم توجد صورة (كلمتان أو ثلاث)", widget: string, required: false, i18n: true }
       - name: summary
         label: "الخلاصة في نقاط"

@@ -134,13 +134,18 @@ function head({ lang, title, desc, path: p, alt, image, type = 'website', extra 
 <title>${e(title)}</title>
 <meta name="description" content="${e(desc)}">
 <link rel="canonical" href="${SITE_URL}${p}">
-${alt ? `<link rel="alternate" hreflang="${lang}" href="${SITE_URL}${p}"><link rel="alternate" hreflang="${lang === 'ar' ? 'en' : 'ar'}" href="${SITE_URL}${alt}">` : ''}
+${alt ? `<link rel="alternate" hreflang="${lang}" href="${SITE_URL}${p}"><link rel="alternate" hreflang="${lang === 'ar' ? 'en' : 'ar'}" href="${SITE_URL}${alt}"><link rel="alternate" hreflang="x-default" href="${SITE_URL}${lang === 'ar' ? p : alt}">` : ''}
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:site_name" content="${e(t(S, 'name', lang))}">
+<meta property="og:locale" content="${lang === 'ar' ? 'ar_AR' : 'en_US'}">${alt ? `<meta property="og:locale:alternate" content="${lang === 'ar' ? 'en_US' : 'ar_AR'}">` : ''}
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${e(title)}">
 <meta property="og:description" content="${e(desc)}">
 <meta property="og:url" content="${SITE_URL}${p}">
 <meta property="og:image" content="${SITE_URL}${image || '/assets/img/og.jpg'}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${e(title)}"><meta name="twitter:description" content="${e(desc)}"><meta name="twitter:image" content="${SITE_URL}${image || '/assets/img/og.jpg'}">
 <meta name="theme-color" content="#1C1F55">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="${e(t(S, 'name', lang))}" href="${base(lang)}blog/rss.xml">
@@ -335,8 +340,20 @@ function postPage(post) {
     link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
   };
   const share = (n, h, i) => `<a href="${h}" target="_blank" rel="noopener">${ICONS[i]}<span>${n}</span></a>`;
-  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: post.description, datePublished: post.date, inLanguage: lang, author: { '@type': 'Person', name: t(S, 'name', lang), url: SITE_URL + base(lang) }, image: SITE_URL + (post.cover || '/assets/img/og.jpg'), mainEntityOfPage: url, wordCount: post.words });
-  return head({ lang, title: `${post.title} | ${t(S, 'name', lang)}`, desc: post.description || '', path: postUrl(post), alt: twin ? postUrl(twin) : `${base(lang === 'ar' ? 'en' : 'ar')}blog/`, image: post.cover, type: 'article' }) + `<script type="application/ld+json">${ld}</script>
+  const ogFile = `/assets/img/og/${post.slug}-${lang}.jpg`;
+  const ogImg = post.cover || (fs.existsSync(path.join(ROOT, 'public', ogFile)) ? ogFile : '/assets/img/og.jpg');
+  const updated = post.updated ? (post.updated instanceof Date ? post.updated.toISOString().slice(0, 10) : String(post.updated).slice(0, 10)) : post.date;
+  const person = { '@type': 'Person', '@id': SITE_URL + '/#person', name: t(S, 'name', lang), url: SITE_URL + base(lang), image: SITE_URL + '/assets/img/mohamed-elsadi.webp', jobTitle: t(H, 'badge_title', lang), sameAs: [S.linkedin, S.youtube] };
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'BlogPosting', headline: post.title, description: post.description, datePublished: post.date, dateModified: updated, inLanguage: lang, articleSection: c[lang], wordCount: post.words, timeRequired: `PT${post.mins}M`,
+      author: person, publisher: { '@id': SITE_URL + '/#person' }, image: { '@type': 'ImageObject', url: SITE_URL + ogImg, width: 1200, height: 630 },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url }, url, isPartOf: { '@type': 'Blog', name: `${l.blog} | ${t(S, 'name', lang)}`, url: `${SITE_URL}${base(lang)}blog/` } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: l.home, item: SITE_URL + base(lang) },
+      { '@type': 'ListItem', position: 2, name: l.blog, item: `${SITE_URL}${base(lang)}blog/` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: url } ] } ] });
+  const artMeta = `<meta property="article:published_time" content="${post.date}"><meta property="article:modified_time" content="${updated}"><meta property="article:section" content="${e(c[lang])}"><meta property="article:author" content="${e(S.linkedin)}">`;
+  return head({ lang, title: `${post.title} | ${t(S, 'name', lang)}`, desc: post.description || '', path: postUrl(post), alt: twin ? postUrl(twin) : `${base(lang === 'ar' ? 'en' : 'ar')}blog/`, image: ogImg, type: 'article', extra: artMeta }) + `<script type="application/ld+json">${ld}</script>
 <main>
 <section class="band soft post-hero"><div class="wrap narrow">
 <p class="crumbs"><a href="${base(lang)}">${e(l.home)}</a> ‹ <a href="${base(lang)}blog/">${e(l.blog)}</a> ‹ ${e(c[lang])}</p>
@@ -377,8 +394,20 @@ function rss(lang) {
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${e(L[lang].blog + ' | ' + t(S, 'name', lang))}</title><link>${SITE_URL}${base(lang)}blog/</link><description>${e(L[lang].blog_lead)}</description><language>${lang}</language>${items}</channel></rss>`;
 }
 function sitemap() {
-  const urls = ['/', '/en/', '/blog/', '/en/blog/', '/privacy.html', '/en/privacy.html', ...POSTS.ar.map(postUrl), ...POSTS.en.map(postUrl)];
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE_URL}${u}</loc></url>`).join('\n')}\n</urlset>\n`;
+  const today = new Date().toISOString().slice(0, 10);
+  const pairs = [['/', '/en/', today], ['/blog/', '/en/blog/', (POSTS.ar[0] || {}).date || today], ['/privacy.html', '/en/privacy.html', null]];
+  const slugs = new Set([...POSTS.ar, ...POSTS.en].map((p) => p.slug));
+  for (const sl of slugs) {
+    const a = POSTS.ar.find((p) => p.slug === sl), en = POSTS.en.find((p) => p.slug === sl);
+    const lm = (x) => x && (x.updated ? String(x.updated instanceof Date ? x.updated.toISOString() : x.updated).slice(0, 10) : x.date);
+    pairs.push([a ? postUrl(a) : null, en ? postUrl(en) : null, lm(a) || lm(en)]);
+  }
+  const out = [];
+  for (const [ar, en, lm] of pairs) {
+    const alts = ar && en ? `<xhtml:link rel="alternate" hreflang="ar" href="${SITE_URL}${ar}"/><xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${ar}"/>` : '';
+    for (const u of [ar, en]) if (u) out.push(`<url><loc>${SITE_URL}${u}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ''}${alts}</url>`);
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${out.join('\n')}\n</urlset>\n`;
 }
 
 // ---------- write ----------

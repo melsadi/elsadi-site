@@ -1,7 +1,7 @@
 ---
 slug: new-manager-first-90-days
 title: "The New Manager's Guide: Your First 90 Days in a Leadership Role"
-description: "A practical three-phase plan to understand your team, earn the trust of your boss and peers, and deliver early wins without colliding with the organization's culture."
+description: "A practical three-phase plan to understand your team, earn the trust of your boss and peers, and deliver early wins without clashing with the culture."
 category: management
 date: 2026-12-21
 cover_text: "90 days"
