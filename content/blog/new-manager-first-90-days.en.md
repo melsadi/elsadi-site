@@ -3,7 +3,7 @@ slug: new-manager-first-90-days
 title: "The New Manager's Guide: Your First 90 Days in a Leadership Role"
 description: "A practical three-phase plan to understand your team, earn the trust of your boss and peers, and deliver early wins without clashing with the culture."
 category: management
-date: 2026-12-21
+date: 2026-12-20
 cover_text: "90 days"
 summary:
   - "Your first ninety days shape the impression that will follow you for years, so plan them like a project."
@@ -17,6 +17,8 @@ draft: false
 You have just been promoted into a leadership role, or you are joining a new company to run a whole department. The congratulations keep coming, everyone expects a lot from you, and you know that early mistakes are hard to erase. Over more than a quarter of a century, across newsrooms, boardrooms and executive offices, I have watched capable managers stumble in their first months. It was rarely a lack of ability. They simply arrived without a plan: either they rushed into change before they understood the place, or they waited so long that they lost their momentum.
 
 This guide is a practical plan for your first ninety days, split into three phases. Each phase has a goal, a set of tasks and clear outputs. It works whether you are a first-time manager or an experienced leader moving into a new organization.
+
+![Your first 90 days in three phases: listen and learn, diagnose and plan, execute and build momentum](/assets/img/blog/new-manager-first-90-days/roadmap-en.webp "The whole plan at a glance: three phases, each with a clear output")
 
 ## Why the first ninety days matter so much
 
@@ -88,6 +90,8 @@ Now that you have gathered the information, it is time to turn it into a clear d
 
 Not every leadership role is the same. Watkins sorts situations into several types. I simplify them here into four common patterns, each calling for a different leadership style:
 
+![Four situations a new manager may inherit: turnaround, start-up, realignment and sustaining success](/assets/img/blog/new-manager-first-90-days/situations-en.webp "Diagnose the situation first, then choose the leadership style that fits it")
+
 | Situation | Signs | What it needs from you |
 |---|---|---|
 | **Turnaround** | Falling performance, losses, low morale | Fast, decisive calls and a focus on the basics |
@@ -100,6 +104,8 @@ A common mistake is to use one style everywhere. A manager who succeeded in a tu
 ### Assess your team fairly
 
 By the end of month two, you should have an initial assessment of every team member. Look at two dimensions: **competence** in their current role, and **commitment and trust**. Then place each person in one of four boxes:
+
+![A team assessment matrix on competence and commitment, with four boxes and a plan for each](/assets/img/blog/new-manager-first-90-days/team-en.webp "The assessment matrix: competence in the current role against commitment and trust")
 
 1. **A star to keep:** give them room and challenge, and make sure they see their future with you.
 2. **Committed but needs development:** a training plan and close follow-up.

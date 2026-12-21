@@ -84,7 +84,7 @@ function loadPosts() {
     const body = fm ? fm[2] : raw;
     if (data.draft) continue;
     const slug = String(data.slug || m[1]).trim();
-    const words = body.replace(/[#>*_`|\-\[\]()!]/g, ' ').split(/\s+/).filter(Boolean).length;
+    const words = body.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/[#>*_`|\-\[\]()!]/g, ' ').split(/\s+/).filter(Boolean).length;
     const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date || '').slice(0, 10);
     posts[m[2]].push({ ...data, slug, lang: m[2], body, words, mins: Math.max(1, Math.round(words / 200)), date, category: CATS[data.category] ? data.category : 'management' });
   }
@@ -92,6 +92,7 @@ function loadPosts() {
   return posts;
 }
 const POSTS = loadPosts();
+const cardImg = (p) => p.cover || (fs.existsSync(path.join(ROOT, 'public', `assets/img/og/${p.slug}-${p.lang}.jpg`)) ? `/assets/img/og/${p.slug}-${p.lang}.jpg` : '');
 const postUrl = (p) => `${base(p.lang)}blog/${encodeURIComponent(p.slug)}/`;
 
 function renderBody(md, lang) {
@@ -111,6 +112,14 @@ function renderBody(md, lang) {
     const inner = this.parser.parse(tokens);
     const isTip = /^<p><strong>(نصيحة|Tip)/.test(inner.trim());
     return isTip ? `<aside class="tip">${inner}</aside>` : `<blockquote>${inner}</blockquote>`;
+  };
+  renderer.image = function ({ href, title, text }) {
+    const img = `<img src="${e(href)}" alt="${e(text)}" loading="lazy" decoding="async">`;
+    return title ? `<figure>${img}<figcaption>${e(title)}</figcaption></figure>` : img;
+  };
+  renderer.paragraph = function ({ tokens }) {
+    const inner = this.parser.parseInline(tokens);
+    return /^<figure>[\s\S]*<\/figure>$/.test(inner.trim()) ? inner + '\n' : `<p>${inner}</p>\n`;
   };
   renderer.link = function ({ href, title, tokens }) {
     const text = this.parser.parseInline(tokens);
@@ -205,7 +214,7 @@ const nlForm = (lang, id = 'nl') => `<form class="nl-form" data-nl><label class=
 
 function postCard(p) {
   const c = CATS[p.category], l = L[p.lang];
-  const cover = p.cover ? `<img src="${e(p.cover)}" alt="" loading="lazy">` : `<span>${e(p.cover_text || p.title)}</span>`;
+  const ci = cardImg(p); const cover = ci ? `<img src="${e(ci)}" alt="" loading="lazy">` : `<span>${e(p.cover_text || p.title)}</span>`;
   return `<a class="post" href="${postUrl(p)}" data-cat="${p.category}" data-q="${e((p.title + ' ' + (p.description || '')).toLowerCase())}">
 <div class="post-cover" style="background:${c.c}">${cover}</div>
 <div class="post-body"><span class="cat">${e(c[p.lang])}</span><h3>${e(p.title)}</h3><p>${e(p.description || '')}</p>
@@ -304,7 +313,7 @@ function blogIndex(lang) {
   const chips = cats.map(([k, v]) => `<button type="button" data-cat="${k}" aria-pressed="${k === 'all'}">${e(v)}</button>`).join('');
   const [first, ...rest] = posts;
   const featured = first ? `<a class="featured" href="${postUrl(first)}" data-cat="${first.category}" data-q="${e((first.title + ' ' + (first.description || '')).toLowerCase())}">
-<div class="f-cover" style="background:${CATS[first.category].c}">${first.cover ? `<img src="${e(first.cover)}" alt="">` : `<span>${e(first.cover_text || '')}</span>`}</div>
+<div class="f-cover" style="background:${CATS[first.category].c}">${cardImg(first) ? `<img src="${e(cardImg(first))}" alt="">` : `<span>${e(first.cover_text || '')}</span>`}</div>
 <div class="f-body"><div class="f-tags"><span class="cat">${e(CATS[first.category][lang])}</span><span class="new">${e(l.latest)}</span></div><h2>${e(first.title)}</h2><p>${e(first.description || '')}</p>
 <div class="post-meta"><span>${fmtDate(first.date, lang)}</span><span>${first.words.toLocaleString('en-US')} ${l.words}</span><span>${first.mins} ${l.mins}</span></div></div></a>` : `<p class="lead">${e(l.no_posts)}</p>`;
   return head({ lang, title: `${l.blog} | ${t(S, 'name', lang)}`, desc: l.blog_lead, path: p, alt: `${base(lang === 'ar' ? 'en' : 'ar')}blog/` }) + `<main>

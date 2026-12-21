@@ -229,7 +229,7 @@ html[lang=en].js .sign img{clip-path:inset(0 100% 0 0)}
 .byline img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top}
 .byline strong{color:var(--deep)}.byline a{color:var(--accent);font-weight:600}
 .post-layout{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
-.post-side{flex:1 1 250px;max-width:300px;display:flex;flex-direction:column;gap:18px;position:sticky;top:90px}
+.post-side{flex:1 1 250px;max-width:300px;display:flex;flex-direction:column;gap:18px;position:sticky;top:90px;max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:thin}
 .toc{border:1px solid var(--line);border-radius:18px;padding:20px 22px;line-height:1.6}
 .toc strong{display:block;font:700 16px Alexandria,sans-serif;color:var(--deep);margin-bottom:10px}
 .toc ol{margin:0;padding-inline-start:20px;display:grid;gap:8px;font-size:15px}.toc a{color:var(--accent)}
@@ -258,7 +258,7 @@ html[lang=en].js .sign img{clip-path:inset(0 100% 0 0)}
 .author{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:#F6F7FC;border-radius:20px;padding:24px;line-height:1.7}
 .author img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:top}
 .author div{flex:1 1 280px}.author strong{font:700 19px Alexandria,sans-serif;color:var(--deep)}.author p{margin:4px 0 0;font-size:16px;color:var(--muted)}
-@media (max-width:800px){.post-side{max-width:none;position:static}}
+@media (max-width:800px){.post-side{max-width:none;position:static;max-height:none;overflow:visible}}
 /* link clarity */
 .toc a{text-decoration:underline;text-decoration-color:#C9CCF5;text-underline-offset:4px}
 .toc a:hover{text-decoration-color:currentColor}
@@ -266,3 +266,9 @@ html[lang=en].js .sign img{clip-path:inset(0 100% 0 0)}
 .share a,.share button{display:inline-flex;align-items:center;gap:8px;font-weight:600;transition:background .2s,color .2s,border-color .2s}
 .share a:hover,.share button:hover{background:var(--deep);border-color:var(--deep);color:#fff}
 .share svg{width:18px;height:18px;flex:none}
+
+.prose figure{margin:30px 0 34px}
+.prose figure img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);margin:0;background:#fff}
+.prose figcaption{margin-top:10px;font-size:15px;line-height:1.6;color:var(--muted);text-align:center}
+
+.f-cover:has(img){min-height:0;aspect-ratio:1200/630}.post-cover:has(img){height:auto;aspect-ratio:1200/630}
